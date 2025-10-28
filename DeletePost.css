@@ -1,0 +1,22 @@
+body {
+    background: rgb(247,255,250);
+}
+
+.Post {
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0px 0px 4px rgba(0,0,0,0.4);
+    max-width: 800px;
+}
+
+.deleteButton {
+    background-image: linear-gradient(to right, rgb(220, 38, 38), rgb(239, 68, 68));
+    color: white;
+    border: none;
+}
+
+.deleteButton:hover {
+    background-image: linear-gradient(to right, rgb(185, 28, 28), rgb(220, 38, 38));
+}

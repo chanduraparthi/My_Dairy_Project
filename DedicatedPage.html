@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link rel="stylesheet" href="./DedicatedPage.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+</head>
+
+<body style="height: 100vh;" class="d-flex justify-content-center">
+    <div class="Post">
+        <h1 id="postTitle">Loading...</h1>
+        <p id="postDescription">Loading...</p>
+        <button class="btn viewPostButton text-white" onclick="goBack()">Back to Feed</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js"
+        integrity="sha384-RuyvpeZCxMJCqVUGFI0Do1mQrods/hhxYlcVfGPOfQtPJh0JCw12tUAZ/Mv10S7D"
+        crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userID = localStorage.getItem('userID');
+            if (!userID) {
+                window.location.href = "/Login.html";
+                return;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const postID = urlParams.get('postID');
+
+            if (!postID) {
+                document.getElementById('postTitle').textContent = 'Post not found';
+                document.getElementById('postDescription').textContent = 'Invalid post ID.';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3000/getPost?postID=${postID}`);
+                if (response.status === 200) {
+                    const post = await response.json();
+                    document.getElementById('postTitle').textContent = post.postTitle;
+                    document.getElementById('postDescription').textContent = post.postDescription;
+                } else if (response.status === 404) {
+                    document.getElementById('postTitle').textContent = 'Post not found';
+                    document.getElementById('postDescription').textContent = 'The requested post does not exist.';
+                } else {
+                    console.error('Failed to fetch post');
+                    document.getElementById('postTitle').textContent = 'Error';
+                    document.getElementById('postDescription').textContent = 'Failed to load post.';
+                }
+            } catch (error) {
+                console.error('Error fetching post:', error);
+                document.getElementById('postTitle').textContent = 'Error';
+                document.getElementById('postDescription').textContent = 'Failed to load post.';
+            }
+        });
+
+        function goBack() {
+            window.location.href = "/FeedPage.html";
+        }
+    </script>
+</body>
+
+</html>
